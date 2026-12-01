@@ -1,0 +1,38 @@
+$ python portfolio/label_audit.py
+[
+  {
+    "task_id": 1,
+    "model_version": "baseline",
+    "predicted": [
+      "IT"
+    ],
+    "reviewed": [
+      "Billing"
+    ],
+    "annotation_id": 7,
+    "needs_review": false,
+    "overridden": true
+  },
+  {
+    "task_id": 2,
+    "model_version": null,
+    "predicted": [
+      "IT"
+    ],
+    "reviewed": [],
+    "annotation_id": null,
+    "needs_review": true,
+    "overridden": false
+  },
+  {
+    "task_id": 3,
+    "model_version": null,
+    "predicted": [],
+    "reviewed": [
+      "IT"
+    ],
+    "annotation_id": 8,
+    "needs_review": true,
+    "overridden": false
+  }
+]
