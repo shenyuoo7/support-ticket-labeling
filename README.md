@@ -2,22 +2,21 @@
 
 从 Label Studio 导出的工单中还原模型预标注和最终人工标签，产出逐单复核清单。标注人员既能找到低置信度工单，也能查出人工改判了哪些选项。
 
-**[查看核心源码 · `label_audit.py`](label_audit.py)**
+## 系统源码
 
-## 快速运行
+系统采用 [label-studio](https://github.com/HumanSignal/label-studio/tree/678c67ffa2d81a6807a006e2472cb6977ede0d78) 的源码快照，点击下列目录或文件即可查看实现。
 
-在本仓库根目录运行。环境要求：Python 3.11 或更高版本。
+- [标注服务](label_studio)
+- [标注界面](web)
+- [部署](deploy)
 
-```sh
-python label_audit.py
-```
+[原工程构建与运行说明](README.upstream.md)
 
-## 验证范围
+## 本仓库扩展
 
-用 3 条模拟工单验证，技术类改为账单类的记录保留改判结果。阈值设为 0.6 时，评分 0.4 且未经人工标注的工单、只有人工标签的工单均被标出。
+**[查看核心源码 · `label_audit.py`](project-extensions/support-ticket-labeling/label_audit.py)**
 
-[输入格式、接口说明与更多用法](IMPLEMENTATION.md)
+[扩展说明、输入样例及运行步骤](project-extensions/support-ticket-labeling/README.md)。运行其中命令前，将当前目录切换到 `project-extensions/support-ticket-labeling`。
 
-## 接口与来源
+原工程的 GitHub Actions 配置保存在 `.github/upstream-workflows/`，可在本地查阅。
 
-接口或数据格式参考 label-studio。[来源与对应版本](UPSTREAM.md)
