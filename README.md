@@ -17,8 +17,4 @@ python label_audit.py
 
 - [查看核心源码 · label_audit.py](project-extensions/support-ticket-labeling/label_audit.py)
 - [标注服务](label_studio) · [标注界面](web) · [部署](deploy)
-- [接口、输入格式与示例](project-extensions/support-ticket-labeling/IMPLEMENTATION.md)
-
-## 开源组件与许可
-
-Label Studio 提供标注工作台与任务导出。 [Label Studio 固定版本](https://github.com/HumanSignal/label-studio/tree/678c67ffa2d81a6807a006e2472cb6977ede0d78) · [构建文档](README.upstream.md) · [许可说明](LICENSE) · [NOTICE](NOTICE)
+- [接口、输入格式与示例](project-extensions/support-ticket-labeling/IMPLEMENTATION.md) · [Label Studio 工程文档](README.upstream.md)
