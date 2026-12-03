@@ -1,20 +1,19 @@
-# 客服工单标注质量复核系统
+# 客服工单分类与标注复核
 
-从 Label Studio 导出的工单中还原模型预标注和最终人工标签，产出逐单复核清单。标注人员既能找到低置信度工单，也能查出人工改判了哪些选项。
+把历史工单做成训练集之前，质检员需要知道哪些分类被人工改过、哪些工单还缺复核依据。HumanSignal 的 Label Studio 提供标注界面、模型预标注和任务导出。本项目的复核程序读取分类项目导出的 JSON，将模型预测和人工选项并排输出，每个任务保留任务号、模型版本及人工标注 ID。
 
-## 复核工单的模型标签和人工改判
+## 一次改判会留下什么
 
-运行环境为 Python 3.11 或更高版本。
+内置样本中，模型 `baseline` 以 0.9 分把工单 1 分为 `IT`，人工标注 7 将它改为 `Billing`。阈值为 0.6 时，程序用 `overridden=true` 记录这次改判，同时保留已复核的状态 `needs_review=false`。工单 2 只有 0.4 分的预测，工单 3 只有人工标签 `IT`、没有模型评分，两条都会进入待复核清单。
+
+预测取导出数组的最后一项。人工记录先排除已取消的标注，再按更新时间选择最新一条，缺更新时间时使用创建时间，同一时间取标注 ID 最大的一条。程序只提取 `choices` 控件，将两侧选项分别去重、排序，确保同一组标签以不同顺序导出时仍匹配。
+
+## 运行三条内置工单
+
+在仓库根目录使用 Python 3.11 或更高版本运行。输出是包含三行记录的 JSON 数组，脚本同时检查上述标记。
 
 ```sh
-cd project-extensions/support-ticket-labeling
-python label_audit.py
+python project-extensions/support-ticket-labeling/label_audit.py
 ```
 
-用 3 条模拟工单验证，技术类改为账单类的记录保留改判结果。阈值设为 0.6 时，评分 0.4 且未经人工标注的工单、只有人工标签的工单均被标出。
-
-## 实现与文档
-
-- [查看核心源码 · label_audit.py](project-extensions/support-ticket-labeling/label_audit.py)
-- [标注服务](label_studio) · [标注界面](web) · [部署](deploy)
-- [接口、输入格式与示例](project-extensions/support-ticket-labeling/IMPLEMENTATION.md) · [Label Studio 工程文档](README.upstream.md)
+复核自己的工单时，将 UTF-8 编码的任务数组文件路径作为第一个参数，可用 `--threshold` 指定 0 到 1 之间的阈值。复核结果写到标准输出，供标注人员按任务号回查原记录。
